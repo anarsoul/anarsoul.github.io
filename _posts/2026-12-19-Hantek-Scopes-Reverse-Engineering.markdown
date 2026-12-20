@@ -308,7 +308,7 @@ Interleaving itself can be turned off too, and then a single channel is sampled 
 
 With hanteker the spectrum view only existed in the GUI: the stock firmware can't compute an FFT. But now that the code is mine, nothing stops me from doing it on the device itself.
 
-The real problem isn't the code, it's memory. 64 KB of RAM is tight. It's not even enough for a frame buffer: the screen is 320×240 in 16-bit color, 150 KB. That's why the UI draws the screen in strips of 16 columns, 6400 bytes each, composed in RAM and sent to the LCD by DMA. There are two strips, so one is drawn while the DMA sends the other.
+The real problem isn't the code, it's memory. 64 KB of RAM is tight. It's not even enough for a frame buffer: the screen is 320×240 in 16-bit color, 150 KB. That's why the UI draws the trace area, 320×200, in strips of 16 columns, 6400 bytes each, composed in RAM and sent to the LCD by DMA. There are two strips, so one is drawn while the DMA sends the other. The status bar above it and the F-key labels below are drawn straight to the LCD, and only the fields that changed.
 
 There's no spare memory for an FFT buffer either. So the FFT is computed for one channel only, and the other channel is turned off. The sample buffer holds 6 KB, 3072 samples for each of the two channels, and with one channel on, its second half is free: that's where the FFT works, 1024 points with 24 bits each, exactly 3 KB.
 
