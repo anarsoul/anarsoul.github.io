@@ -40,6 +40,12 @@ comments:
     theme: "github-light" # "github-dark"
     issue_term: "pathname"
 
+# Analytics
+analytics:
+  provider: "custom" # see _includes/analytics-providers/custom.html
+  goatcounter:
+    code: "anarsoul" # https://<code>.goatcounter.com
+
 include:
   - _pages
 
